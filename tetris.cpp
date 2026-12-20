@@ -1,3 +1,5 @@
+// Roll No: BSCS26048
+// Ahmad Rashid
 #include "picture.h"
 #include "helper.h"
 #include <iostream>
