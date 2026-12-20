@@ -33,7 +33,18 @@ void clearScreen(Picture& img, unsigned char r, unsigned char g, unsigned char b
     drawRect(img, 0, 0, img.W, img.H, r, g, b);
 }
 
-
+// Colors
+int board[ROWS][COLS] = { 0 };
+unsigned char COLORS[8][3] = {
+    { 30, 30, 30 },    // 0: Empty cell
+    { 0, 255, 255 },   // 1: Cyan
+    { 255, 255, 0 },   // 2: Yellow
+    { 160, 0, 255 },   // 3: Purple
+    { 0, 255, 0 },     // 4: Green
+    { 255, 0, 0 },     // 5: Red
+    { 0, 0, 255 },     // 6: Blue
+    { 255, 165, 0 }    // 7: Orange
+};
 
 Picture img; // Draw everything into this Picture and display() will show it in a window.
 
