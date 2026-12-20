@@ -5,11 +5,11 @@
 #include <iostream>
 using namespace std;
 
-const int cols = 10;
-const int rows = 20;
-const int cell = 30;
-const int win_w = cols * cell + 200; // Extra 200px on right for score/next piece
-const int win_h = rows * cell;
+const int COLS = 10;
+const int ROWS = 20;
+const int CELL = 30;
+const int WIN_W = COLS * CELL + 200; // Extra 200px on right for score/next piece
+const int WIN_H = ROWS * CELL;
 
 //draw a solid rectangle on the Picture
 void drawRectangle(Picture& img, int x, int y, int w, int h, unsigned char r, unsigned char g, unsigned char b) {
@@ -46,6 +46,20 @@ unsigned char COLORS[8][3] = {
     { 255, 165, 0 }    // 7: Orange
 };
 
+void drawBoard(Picture& img) {
+    int r = 0;
+    while (r < ROWS) {
+        int c = 0;
+        while (c < COLS) {
+            int val = board[r][c];
+            drawRect(img, c * CELL + 1, r * CELL + 1, CELL - 2, CELL - 2, // creating grid lines
+                COLORS[val][0], COLORS[val][1], COLORS[val][2]);
+            c++;
+        }
+        r++;
+    }
+}
+
 Picture img; // Draw everything into this Picture and display() will show it in a window.
 
 int main() {
@@ -59,6 +73,11 @@ int main() {
             close_display();   // display() returns false next time, so the loop ends
         }
         // Your game goes here.
+        img.W = WIN_W;
+        img.H = WIN_H;
+        while (display(img, 60))
+            clearScreen(img, 15, 15, 15);
+        drawBoard(img);
     }
 
     return 0;
