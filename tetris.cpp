@@ -5,6 +5,36 @@
 #include <iostream>
 using namespace std;
 
+const int cols = 10;
+const int rows = 20;
+const int cell = 30;
+const int win_w = cols * cell + 200; // Extra 200px on right for score/next piece
+const int win_h = rows * cell;
+
+//draw a solid rectangle on the Picture
+void drawRectangle(Picture& img, int x, int y, int w, int h, unsigned char r, unsigned char g, unsigned char b) {
+    int row = y;
+    while (row < y + h) {
+        int col = x;
+        while (col < x + w) {
+            if (row >= 0 && row < img.H && col >= 0 && col < img.W) {
+                img.pic[row][col][0] = r;
+                img.pic[row][col][1] = g;
+                img.pic[row][col][2] = b;
+            }
+            col++;
+        }
+        row++;
+    }
+}
+
+//to fill the whole background with dark gray
+void clearScreen(Picture& img, unsigned char r, unsigned char g, unsigned char b) {
+    drawRect(img, 0, 0, img.W, img.H, r, g, b);
+}
+
+
+
 Picture img; // Draw everything into this Picture and display() will show it in a window.
 
 int main() {
