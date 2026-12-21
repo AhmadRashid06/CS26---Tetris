@@ -185,8 +185,26 @@ void lockPiece(const Piece& p) {
             }
             return linesCleared;
         }
+    }
 }
 
+void rotatePiece(Piece& p) {
+    if (p.type == 1) return; // 'O' piece doesn't need to rotate
+    Piece temp = p;
+    int r = 0;
+    while (r < 4) {
+        int c = 0;
+        while (c < 4) {
+            temp.grid[c][3 - r] = p.grid[r][c];
+            c++;
+        }
+        r++;
+    }
+    if (isValid(temp, temp.x, temp.y)) {
+        p = temp;
+    }
+}
+        
 
 
 
@@ -213,6 +231,7 @@ int main() {
             if (is_key_pressed(263) && isValid(current, current.x - 1, current.y)) current.x--;
             if (is_key_pressed(262) && isValid(current, current.x + 1, current.y)) current.x++;
             double lastDrop = get_time();
+
         }
     }
 
@@ -223,7 +242,12 @@ int main() {
                 current.y++;
             }
             else {
-                // Piece landed! We will lock it here in the next step
+                lockPiece(current);
+                score += clearLines() * 100;
+                spawnPiece(current);
+                if (!isValid(current, current.x, current.y)) {
+                    gameOver = true;
+                }
             }
         }
 
