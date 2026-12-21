@@ -253,6 +253,15 @@ int main() {
             }
         }
 
+        if (is_key_pressed(32)) {
+            while (isValid(current, current.x, current.y + 1)) {
+                current.y++;
+            }
+            lockPiece(current);
+            score += clearLines() * 100;
+            spawnPiece(current);
+        }
+
         drawBoard(img);
         // Your game goes here.
        
