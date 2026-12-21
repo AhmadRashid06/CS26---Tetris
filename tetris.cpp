@@ -2,13 +2,14 @@
 // Ahmad Rashid
 #include "picture.h"
 #include "helper.h"
+#include <cstdlib>
 #include <iostream>
 using namespace std;
 
 const int COLS = 10;
 const int ROWS = 20;
 const int CELL = 30;
-const int WIN_W = COLS * CELL + 200; // Extra 200px on right for score/next piece
+const int WIN_W = COLS * CELL;
 const int WIN_H = ROWS * CELL;
 
 //draw a solid rectangle on the Picture
@@ -83,7 +84,7 @@ struct Piece {
     int grid[4][4]; //shape (changes when rotated)
 };
 
-#include <cstdlib>
+
 void spawnPiece(Piece& p) {
     p.type = rand() % 7;
     p.x = COLS / 2 - 2;
@@ -227,12 +228,12 @@ int main() {
         }
 
         if (!gameOver) {
-            // 1. Controls
+            //Controls
             if (is_key_pressed(263) && isValid(current, current.x - 1, current.y)) current.x--;
             if (is_key_pressed(262) && isValid(current, current.x + 1, current.y)) current.x++;
             if (is_key_pressed(265)) rotatePiece(current);
 
-            // 2. Hard Drop (Spacebar)
+            //Hard Drop SPACE
             if (is_key_pressed(32)) {
                 while (isValid(current, current.x, current.y + 1)) {
                     current.y++;
@@ -247,7 +248,7 @@ int main() {
                 lastDrop = get_time();
             }
 
-            // 3. Gravity / Soft Drop
+            //Gravity or Soft Drop
             double dropInterval = is_key_down(264) ? 0.05 : 0.5;
             if (get_time() - lastDrop >= dropInterval) {
                 lastDrop = get_time();
@@ -266,7 +267,7 @@ int main() {
             }
         }
 
-        // 4. Drawing
+        //Drawing
         clearScreen(img, 15, 15, 15);
         drawBoard(img);
         if (!gameOver) {
@@ -275,18 +276,3 @@ int main() {
     }
     return 0;
 }
-
-
-/*
-Build and run on Windows (in the w64devkit terminal that comes with the raylib installer):
-g++ tetris.cpp helper.cpp -o tetris_app.exe -IC:/raylib/raylib/src -LC:/raylib/raylib/src -lraylib -lopengl32 -lgdi32 -lwinmm
-./tetris_app.exe
-
-Build and run on macOS:
-g++ -std=c++17 tetris.cpp helper.cpp -o tetris_app -I$(brew --prefix)/include -L$(brew --prefix)/lib -lraylib
-./tetris_app
-
-Build and run on Linux:
-g++ -std=c++17 -O2 tetris.cpp helper.cpp -o tetris_app -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
-./tetris_app
-*/
