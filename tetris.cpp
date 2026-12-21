@@ -83,6 +83,23 @@ struct Piece {
     int grid[4][4]; //shape (changes when rotated)
 };
 
+#include <cstdlib>
+void spawnPiece(Piece& p) {
+    p.type = rand() % 7;
+    p.x = COLS / 2 - 2;
+    p.y = 0;
+
+    int r = 0;
+    while (r < 4) {
+        int c = 0;
+        while (c < 4) {
+            p.grid[r][c] = SHAPES[p.type][r][c];
+            c++;
+        }
+        r++;
+    }
+}
+
 Picture img; // Draw everything into this Picture and display() will show it in a window.
 
 int main() {
