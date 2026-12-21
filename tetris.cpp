@@ -60,6 +60,25 @@ void drawBoard(Picture& img) {
     }
 }
 
+int SHAPES[7][4][4] = {
+    // 0: I
+    { { 0,0,0,0 },{ 1,1,1,1 },{ 0,0,0,0 },{ 0,0,0,0 } },
+    // 1: O
+    { { 0,0,0,0 },{ 0,1,1,0 },{ 0,1,1,0 },{ 0,0,0,0 } },
+    // 2: T
+    { { 0,0,0,0 },{ 0,1,0,0 },{ 1,1,1,0 },{ 0,0,0,0 } },
+    // 3: S
+    { { 0,0,0,0 },{ 0,1,1,0 },{ 1,1,0,0 },{ 0,0,0,0 } },
+    // 4: Z
+    { { 0,0,0,0 },{ 1,1,0,0 },{ 0,1,1,0 },{ 0,0,0,0 } },
+    // 5: J
+    { { 0,0,0,0 },{ 1,0,0,0 },{ 1,1,1,0 },{ 0,0,0,0 } },
+    // 6: L
+    { { 0,0,0,0 },{ 0,0,1,0 },{ 1,1,1,0 },{ 0,0,0,0 } }
+};
+
+
+
 Picture img; // Draw everything into this Picture and display() will show it in a window.
 
 int main() {
@@ -75,9 +94,10 @@ int main() {
         // Your game goes here.
         img.W = WIN_W;
         img.H = WIN_H;
-        while (display(img, 60))
+        while (display(img, 60)) {
             clearScreen(img, 15, 15, 15);
-        drawBoard(img);
+            drawBoard(img);
+        }
     }
 
     return 0;
