@@ -154,6 +154,9 @@ int main() {
         if (is_key_pressed('Q')) {
             close_display();   // display() returns false next time, so the loop ends
             spawnPiece(current);
+            if (is_key_pressed(263) && isValid(current, current.x - 1, current.y)) current.x--;
+            if (is_key_pressed(262) && isValid(current, current.x + 1, current.y)) current.x++;
+            double lastDrop = get_time();
         }
 
         drawBoard(img);
