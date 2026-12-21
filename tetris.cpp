@@ -118,6 +118,27 @@ void drawPiece(Picture& img, const Piece& p) {
     }
 }
 
+bool isValid(const Piece& p, int newX, int newY) {
+    int r = 0;
+    while (r < 4) {
+        int c = 0;
+        while (c < 4) {
+            if (p.grid[r][c] == 1) {
+                int bx = newX + c;
+                int by = newY + r;
+                // Check left, right, bottom walls
+                if (bx < 0 || bx >= COLS || by >= ROWS) return false;
+                // Check locked blocks on board
+                if (by >= 0 && board[by][bx] != 0) return false;
+            }
+            c++;
+        }
+        r++;
+    }
+    return true;
+}
+
+
 
 
 
@@ -134,7 +155,6 @@ int main() {
             close_display();   // display() returns false next time, so the loop ends
             spawnPiece(current);
         }
-
 
         drawBoard(img);
         // Your game goes here.
