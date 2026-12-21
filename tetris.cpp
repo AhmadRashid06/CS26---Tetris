@@ -138,6 +138,55 @@ bool isValid(const Piece& p, int newX, int newY) {
     return true;
 }
 
+void lockPiece(const Piece& p) {
+    int r = 0;
+    while (r < 4) {
+        int c = 0;
+        while (c < 4) {
+            if (p.grid[r][c] == 1 && p.y + r >= 0) {
+                board[p.y + r][p.x + c] = p.type + 1;
+            }
+            c++;
+        }
+        r++;
+        int clearLines() {
+            int linesCleared = 0;
+            int r = ROWS - 1;
+            while (r >= 0) {
+                bool full = true;
+                int c = 0;
+                while (c < COLS) {
+                    if (board[r][c] == 0) {
+                        full = false;
+                        break;
+                    }
+                    c++;
+                }
+                if (full) {
+                    linesCleared++; // Shift everything above row r down by 1
+                    int rr = r;
+                    while (rr > 0) {
+                        int col = 0;
+                        while (col < COLS) {
+                            board[rr][col] = board[rr - 1][col];
+                            col++;
+                        }
+                        rr--;
+                    }
+                    // Clear the top row
+                    int topCol = 0;
+                    while (topCol < COLS) {
+                        board[0][topCol] = 0;
+                        topCol++;
+                    }
+                    r++; // Re-check this same row since a new row dropped into it
+                }
+                r--;
+            }
+            return linesCleared;
+        }
+}
+
 
 
 
