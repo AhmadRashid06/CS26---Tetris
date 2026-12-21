@@ -100,6 +100,27 @@ void spawnPiece(Piece& p) {
     }
 }
 
+void drawPiece(Picture& img, const Piece& p) {
+    int colorIdx = p.type + 1;
+
+    int r = 0;
+    while (r < 4) {
+        int c = 0;
+        while (c < 4) {
+            if (p.grid[r][c] == 1) {
+                drawRect(img, (p.x + c) * CELL + 1, (p.y + r) * CELL + 1,
+                    CELL - 2, CELL - 2,
+                    COLORS[colorIdx][0], COLORS[colorIdx][1], COLORS[colorIdx][2]);
+            }
+            c++;
+        }
+        r++;
+    }
+}
+
+
+
+
 Picture img; // Draw everything into this Picture and display() will show it in a window.
 
 int main() {
@@ -111,7 +132,10 @@ int main() {
     while (display(img, 60)) {
         if (is_key_pressed('Q')) {
             close_display();   // display() returns false next time, so the loop ends
+            spawnPiece(current);
         }
+
+        drawBoard(img);
         // Your game goes here.
         img.W = WIN_W;
         img.H = WIN_H;
