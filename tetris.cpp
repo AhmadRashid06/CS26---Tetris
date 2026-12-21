@@ -135,6 +135,7 @@ int main() {
             spawnPiece(current);
         }
 
+
         drawBoard(img);
         // Your game goes here.
         img.W = WIN_W;
