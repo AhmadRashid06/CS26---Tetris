@@ -12,7 +12,7 @@ const int WIN_W = COLS * CELL + 200; // Extra 200px on right for score/next piec
 const int WIN_H = ROWS * CELL;
 
 //draw a solid rectangle on the Picture
-void drawRectangle(Picture& img, int x, int y, int w, int h, unsigned char r, unsigned char g, unsigned char b) {
+void drawRect(Picture& img, int x, int y, int w, int h, unsigned char r, unsigned char g, unsigned char b) {
     int row = y;
     while (row < y + h) {
         int col = x;
@@ -149,47 +149,48 @@ void lockPiece(const Piece& p) {
             c++;
         }
         r++;
-        int clearLines() {
-            int linesCleared = 0;
-            int r = ROWS - 1;
-            while (r >= 0) {
-                bool full = true;
-                int c = 0;
-                while (c < COLS) {
-                    if (board[r][c] == 0) {
-                        full = false;
-                        break;
-                    }
-                    c++;
-                }
-                if (full) {
-                    linesCleared++; // Shift everything above row r down by 1
-                    int rr = r;
-                    while (rr > 0) {
-                        int col = 0;
-                        while (col < COLS) {
-                            board[rr][col] = board[rr - 1][col];
-                            col++;
-                        }
-                        rr--;
-                    }
-                    // Clear the top row
-                    int topCol = 0;
-                    while (topCol < COLS) {
-                        board[0][topCol] = 0;
-                        topCol++;
-                    }
-                    r++; // Re-check this same row since a new row dropped into it
-                }
-                r--;
-            }
-            return linesCleared;
-        }
     }
 }
 
+int clearLines() {
+    int linesCleared = 0;
+    int r = ROWS - 1;
+    while (r >= 0) {
+        bool full = true;
+        int c = 0;
+        while (c < COLS) {
+            if (board[r][c] == 0) {
+                full = false;
+                break;
+            }
+            c++;
+        }
+        if (full) {
+            linesCleared++; // Shift everything above row r down by 1
+            int rr = r;
+            while (rr > 0) {
+                int col = 0;
+                while (col < COLS) {
+                    board[rr][col] = board[rr - 1][col];
+                    col++;
+                }
+                rr--;
+            }
+            // Clear the top row
+            int topCol = 0;
+            while (topCol < COLS) {
+                board[0][topCol] = 0;
+                topCol++;
+            }
+            r++; // Re-check this same row since a new row dropped into it
+        }
+        r--;
+    }
+    return linesCleared;
+}
+
 void rotatePiece(Piece& p) {
-    if (p.type == 1) return; // 'O' piece doesn't need to rotate becz it would always be same when rotated
+    if (p.type == 1) return; // 'O' piece doesn't need to rotate
     Piece temp = p;
     int r = 0;
     while (r < 4) {
@@ -205,67 +206,73 @@ void rotatePiece(Piece& p) {
     }
 }
 
-
-        
-
-
-
-
 Picture img; // Draw everything into this Picture and display() will show it in a window.
 
 int main() {
     img.W = WIN_W;
     img.H = WIN_H;
-    while (display(img, 60)) {
-        clearScreen(img, 15, 15, 15);
-        drawBoard(img);
-    }
 
-    img.W = 300;
-    img.H = 600;
+    Piece current;
+    spawnPiece(current);
+    int score = 0;
+    bool gameOver = false;
+    double lastDrop = get_time();
 
-    cout << "Q: quit\n";
+    cout << "Q: quit | Arrows: move/rotate | Space: hard drop\n";
 
     while (display(img, 60)) {
         if (is_key_pressed('Q')) {
-            close_display();   // display() returns false next time, so the loop ends
-            spawnPiece(current);
+            close_display();
+            break;
+        }
+
+        if (!gameOver) {
+            // 1. Controls
             if (is_key_pressed(263) && isValid(current, current.x - 1, current.y)) current.x--;
             if (is_key_pressed(262) && isValid(current, current.x + 1, current.y)) current.x++;
-            double lastDrop = get_time();
             if (is_key_pressed(265)) rotatePiece(current);
-        }
-    }
 
-        double dropInterval = is_key_down(264) ? 0.05 : 0.5;
-        if (get_time() - lastDrop >= dropInterval) {
-            lastDrop = get_time();
-            if (isValid(current, current.x, current.y + 1)) {
-                current.y++;
-            }
-            else {
+            // 2. Hard Drop (Spacebar)
+            if (is_key_pressed(32)) {
+                while (isValid(current, current.x, current.y + 1)) {
+                    current.y++;
+                }
                 lockPiece(current);
                 score += clearLines() * 100;
                 spawnPiece(current);
                 if (!isValid(current, current.x, current.y)) {
                     gameOver = true;
+                    cout << "Game Over! Final Score: " << score << "\n";
+                }
+                lastDrop = get_time();
+            }
+
+            // 3. Gravity / Soft Drop
+            double dropInterval = is_key_down(264) ? 0.05 : 0.5;
+            if (get_time() - lastDrop >= dropInterval) {
+                lastDrop = get_time();
+                if (isValid(current, current.x, current.y + 1)) {
+                    current.y++;
+                }
+                else {
+                    lockPiece(current);
+                    score += clearLines() * 100;
+                    spawnPiece(current);
+                    if (!isValid(current, current.x, current.y)) {
+                        gameOver = true;
+                        cout << "Game Over! Final Score: " << score << "\n";
+                    }
                 }
             }
         }
 
-        if (is_key_pressed(32)) {
-            while (isValid(current, current.x, current.y + 1)) {
-                current.y++;
-            }
-            lockPiece(current);
-            score += clearLines() * 100;
-            spawnPiece(current);
-        }
-
+        // 4. Drawing
+        clearScreen(img, 15, 15, 15);
         drawBoard(img);
-        // Your game goes here.
-       
-
+        if (!gameOver) {
+            drawPiece(img, current);
+        }
+    }
     return 0;
 }
 
