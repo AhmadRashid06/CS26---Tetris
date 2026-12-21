@@ -189,7 +189,7 @@ void lockPiece(const Piece& p) {
 }
 
 void rotatePiece(Piece& p) {
-    if (p.type == 1) return; // 'O' piece doesn't need to rotate
+    if (p.type == 1) return; // 'O' piece doesn't need to rotate becz it would always be same when rotated
     Piece temp = p;
     int r = 0;
     while (r < 4) {
@@ -204,6 +204,8 @@ void rotatePiece(Piece& p) {
         p = temp;
     }
 }
+
+
         
 
 
@@ -231,7 +233,7 @@ int main() {
             if (is_key_pressed(263) && isValid(current, current.x - 1, current.y)) current.x--;
             if (is_key_pressed(262) && isValid(current, current.x + 1, current.y)) current.x++;
             double lastDrop = get_time();
-
+            if (is_key_pressed(265)) rotatePiece(current);
         }
     }
 
