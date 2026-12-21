@@ -145,6 +145,13 @@ bool isValid(const Piece& p, int newX, int newY) {
 Picture img; // Draw everything into this Picture and display() will show it in a window.
 
 int main() {
+    img.W = WIN_W;
+    img.H = WIN_H;
+    while (display(img, 60)) {
+        clearScreen(img, 15, 15, 15);
+        drawBoard(img);
+    }
+
     img.W = 300;
     img.H = 600;
 
@@ -158,16 +165,22 @@ int main() {
             if (is_key_pressed(262) && isValid(current, current.x + 1, current.y)) current.x++;
             double lastDrop = get_time();
         }
+    }
+
+        double dropInterval = is_key_down(264) ? 0.05 : 0.5;
+        if (get_time() - lastDrop >= dropInterval) {
+            lastDrop = get_time();
+            if (isValid(current, current.x, current.y + 1)) {
+                current.y++;
+            }
+            else {
+                // Piece landed! We will lock it here in the next step
+            }
+        }
 
         drawBoard(img);
         // Your game goes here.
-        img.W = WIN_W;
-        img.H = WIN_H;
-        while (display(img, 60)) {
-            clearScreen(img, 15, 15, 15);
-            drawBoard(img);
-        }
-    }
+       
 
     return 0;
 }
