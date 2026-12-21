@@ -77,7 +77,11 @@ int SHAPES[7][4][4] = {
     { { 0,0,0,0 },{ 0,0,1,0 },{ 1,1,1,0 },{ 0,0,0,0 } }
 };
 
-
+struct Piece {
+    int type;       // 0 to 6
+    int x, y;       // Top-left position on the board
+    int grid[4][4]; //shape (changes when rotated)
+};
 
 Picture img; // Draw everything into this Picture and display() will show it in a window.
 
